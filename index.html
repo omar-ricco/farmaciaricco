@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Farmacia Ricco | Tu aliado en salud familiar en Lincoln</title>
+    <meta name="description" content="Farmacia Ricco en Lincoln. Atención personalizada, salud familiar, especialistas en Flores de Bach y asesoramiento farmacéutico profesional.">
+
+    <style>
+        /* 🎨 DESIGN TOKENS */
+        :root {
+            --bg-primary: #F9FAFB;
+            --color-secondary: #1F3C88;
+            --color-accent: #4FA3D1;
+            --text-main: #374151;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --neutral-gray: #E5E7EB;
+        }
+
+        /* 🧱 ESTRUCTURA BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: var(--font-main); 
+            background-color: var(--bg-primary); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 📱 HEADER Y LOGO (AJUSTADO) */
+        header {
+            background-color: var(--white);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* Subimos el tamaño de 1.5rem a 1.9rem y le damos más peso */
+        .logo { 
+            font-weight: 800; 
+            color: var(--color-secondary); 
+            font-size: 1.9rem; 
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        nav a { text-decoration: none; color: var(--color-secondary); margin-left: 20px; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+        nav a:hover { color: var(--color-accent); }
+        .nav-social { color: var(--color-accent); font-weight: 600; border: 1.5px solid var(--color-accent); padding: 6px 18px; border-radius: 20px; }
+
+        /* 🚀 HERO */
+        .hero {
+            padding: 130px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+        }
+        .hero h1 { font-size: 3.2rem; color: var(--color-secondary); margin-bottom: 1rem; line-height: 1.2; }
+        .hero p { max-width: 650px; margin: 0 auto 2.5rem; font-size: 1.25rem; opacity: 0.9; }
+        .cta-btn { 
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: var(--white);
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(79, 163, 209, 0.3);
+        }
+        .cta-btn:hover { background-color: var(--color-secondary); transform: translateY(-3px); }
+
+        /* 🌿 SECCIONES */
+        section { padding: 100px 0; }
+        .section-tag { color: var(--color-accent); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; display: block; margin-bottom: 15px; }
+
+        .bach-section {
+            background-color: #ffffff;
+            border-top: 1px solid var(--neutral-gray);
+            border-bottom: 1px solid var(--neutral-gray);
+        }
+
+        /* 📦 GRID & CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .card {
+            background: var(--bg-primary);
+            padding: 45px 30px;
+            border-radius: 15px;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.05); }
+
+        /* ÍCONOS CSS */
+        .icon-wrap {
+            width: 75px; height: 75px; margin: 0 auto 1.5rem;
+            border-radius: 50%; border: 1.5px solid var(--color-accent);
+            display: flex; align-items: center; justify-content: center;
+            background-color: var(--white);
+        }
+        .icon-drop::after { content: ''; width: 16px; height: 26px; border-radius: 50% 50% 20% 20%; border: 2.5px solid var(--color-accent); }
+        .icon-balance::after { content: ''; width: 24px; height: 7px; border-radius: 10px; box-shadow: 0 8px var(--color-secondary), 0 -8px var(--color-accent); }
+        .icon-chat::after { content: ''; width: 22px; height: 22px; border-radius: 6px 6px 6px 0; border: 2.5px solid var(--color-secondary); }
+
+        /* 📍 FOOTER */
+        footer { background-color: var(--color-secondary); color: var(--white); padding: 80px 0 40px; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .footer-info h4 { margin-bottom: 1.5rem; color: var(--color-accent); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+        .footer-info p, .footer-info a { color: rgba(255,255,255,0.8); text-decoration: none; display: block; margin-bottom: 12px; font-size: 1rem; }
+        .footer-info a:hover { color: var(--color-accent); }
+        
+        .disclaimer-box { 
+            font-size: 0.8rem; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            padding-top: 30px; 
+            text-align: center; 
+            opacity: 0.7; 
+            max-width: 850px; 
+            margin: 0 auto; 
+        }
+
+        /* 📱 RESPONSIVE */
+        @media (max-width: 768px) {
+            nav a:not(.nav-social) { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .logo { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Farmacia Ricco</a>
+            <nav>
+                <a href="#about">Nosotros</a>
+                <a href="#bach">Flores de Bach</a>
+                <a href="#info">Información</a>
+                <a href="https://www.instagram.com/farmaciaricco/" target="_blank" class="nav-social">Instagram</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="section-tag">Lincoln, Buenos Aires</span>
+            <h1>Atención farmacéutica cercana y profesional</h1>
+            <p>Somos una farmacia de barrio comprometida con el cuidado de la salud, combinando experiencia y respaldo profesional.</p>
+            <a href="https://wa.me/2355416712" target="_blank" class="cta-btn">Consultanos por WhatsApp</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container" style="text-align: center; max-width: 850px;">
+            <h2 style="color: var(--color-secondary); margin-bottom: 25px;">Tu aliado en salud</h2>
+            <p style="font-size: 1.2rem;">En Farmacia Ricco nos tomamos el tiempo para escuchar cada consulta y acompañar a nuestros pacientes con criterio profesional y calidez humana.</p>
+        </div>
+    </section>
+
+    <section id="bach" class="bach-section">
+        <div class="container">
+            <span class="section-tag">Bienestar Natural</span>
+            <h2 style="color: var(--color-secondary); margin-bottom: 1.5rem;">Flores de Bach</h2>
+            <p style="max-width: 600px; font-size: 1.1rem;">Un enfoque complementario orientado al bienestar emocional, integrado con nuestro respaldo farmacéutico.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="icon-wrap icon-drop"></div>
+                    <h3>Atención personalizada</h3>
+                    <p>Escuchamos tus necesidades para brindarte la mejor orientación.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-wrap icon-balance"></div>
+                    <h3>Seguimiento</h3>
+                    <p>Asesoramiento constante en tus tratamientos y fórmulas naturales.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-wrap icon-chat"></div>
+                    <h3>Consulta Profesional</h3>
+                    <p>Espacio dedicado para resolver dudas sobre tu salud y bienestar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h4>Farmacia Ricco</h4>
+                    <p>Atención farmacéutica profesional.</p>
+                    <p>Av. 25 de Mayo 757, Lincoln.</p>
+                </div>
+                <div class="footer-info">
+                    <h4>Horarios</h4>
+                    <p><strong>Lun a Vie:</strong> 08:00-12:00 | 16:00-20:00</p>
+                    <p><strong>Sábados:</strong> 08:30-12:30</p>
+                </div>
+                <div class="footer-info">
+                    <h4>Contacto</h4>
+                    <p>Tel: 2355-416712</p>
+                    <a href="https://wa.me/2355416712" target="_blank">Contactar por WhatsApp</a>
+                </div>
+                <div class="footer-info">
+                    <h4>Redes</h4>
+                    <a href="https://www.instagram.com/farmaciaricco/" target="_blank">Instagram @farmaciaricco</a>
+                </div>
+            </div>
+            
+            <div class="disclaimer-box">
+                <p><strong>Aviso Importante:</strong> La información publicada en este sitio es de carácter orientativo y no reemplaza la consulta médica ni farmacéutica personalizada.</p>
+                <p style="margin-top: 20px;">© 2026 Farmacia Ricco · Todos los derechos reservados · Lincoln, Argentina</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
